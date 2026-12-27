@@ -186,6 +186,7 @@ def main():
     (out / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>',
         encoding="utf-8")
+    shutil.copyfile(out / "sitemap.xml", out / "sitemap-posts.xml")  # 구글이 처음 이름을 못 읽어 새 이름으로도 제공
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     print(f"완료: 글 {len(posts)}개, 목록 {len(chunks)}페이지 -> {out.resolve()}")
 
